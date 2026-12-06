@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-preview="desktop">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPPG MBG — Portal Makanan Bergizi Gratis (Modern 2026)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Elemen dekoratif 3D halus di latar belakang -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
+  <!-- 1. Navbar Modern + Kontrol Dark Mode & Mode Tampilan HP -->
+  <header class="site-header" id="beranda">
+    <div class="container navbar">
+      <a href="#beranda" class="brand" aria-label="Beranda SPPG Makanan Bergizi Gratis">
+        <div class="brand-logo-wrap">
+          <img
+            src="assets/logo-sppg.svg"
+            alt="Logo SPPG Makanan Bergizi Gratis"
+            class="brand-logo"
+          />
+        </div>
+        <span class="brand-copy">
+          <strong class="brand-title">SPPG &bull; Makanan Bergizi Gratis</strong>
+          <small class="brand-subtitle">Satuan Pelayanan Pemenuhan Gizi 2026</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#menu-gizi">Menu Gizi</a>
+        <a href="#distribusi">Distribusi</a>
+        <a href="#pelaporan">Pelaporan</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Switch Mode Tampilan HP (Simulasi Viewport Ponsel dalam Browser) -->
+        <div class="viewport-switcher" role="group" aria-label="Mode Tampilan Layar">
+          <button type="button" class="btn-chip active" id="btn-desktop-view" aria-pressed="true" title="Tampilan Penuh / Desktop">
+            Desktop
+          </button>
+          <button type="button" class="btn-chip" id="btn-mobile-view" aria-pressed="false" title="Mode Tampilan HP (390px)">
+            Mode HP
+          </button>
+        </div>
+
+        <!-- Switch Dark Mode -->
+        <button type="button" class="btn-chip btn-theme-toggle" id="btn-dark-mode" aria-pressed="false" title="Ganti Terang / Gelap">
+          <span id="theme-label">Dark Mode</span>
+        </button>
+
+        <a href="#pelaporan" class="btn btn-primary btn-sm">Lapor</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Wrapper utama agar bisa beralih ke frame simulasi HP secara interaktif -->
+  <div class="viewport-outer" id="viewport-outer">
+    <main class="device-frame" id="device-frame">
+      <div class="device-notch-bar" aria-hidden="true">
+        <span class="notch-pill"></span>
+        <span class="notch-caption">Simulasi Layar HP (390px) &bull; Aktif</span>
+      </div>
+
+      <!-- 2. Hero Section Modern -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Sistem Transparansi SPPG &bull; MBG 2026
+            </span>
+            <h1>Asupan Bergizi, Terjadwal, dan Terukur untuk Generasi Sehat</h1>
+            <p class="hero-description">
+              Pantau standar menu harian beserta komposisi gizi makro, filter menu sesuai hari/alergen,
+              lacak pengiriman dari dapur SPPG ke sekolah, dan hubungi layanan contact person resmi.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#menu-gizi" class="btn btn-primary">Cek Menu Hari Ini</a>
+              <a href="#distribusi" class="btn btn-secondary">Pantau Distribusi</a>
+              <a href="tel:0895379482228" class="btn btn-outline">Hubungi 0895-3794-82228</a>
+            </div>
+
+            <div class="hero-trust-strip">
+              <div class="trust-pill">
+                <strong>Standar Gizi SPPG</strong>
+                <span>Terkalibrasi Ahli Gizi</span>
+              </div>
+              <div class="trust-pill">
+                <strong>Pemantauan Harian</strong>
+                <span>Update Real-Time Sekolah</span>
+              </div>
+              <div class="trust-pill">
+                <strong>Layanan Cepat</strong>
+                <span>0895-3794-82228</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 3D untuk Hero Card + Kalkulator Porsi Cepat -->
+          <div class="hero-3d-stage">
+            <aside class="hero-card card-3d" aria-label="Ringkasan Menu dan Statistik Hari Ini">
+              <div class="hero-card-shine" aria-hidden="true"></div>
+              <div class="hero-card-header layer-z-2">
+                <span class="badge badge-blue-light">Jadwal Aktif Hari Ini</span>
+                <span class="hero-date">Senin, 07 Desember 2026</span>
+              </div>
+
+              <h2 class="hero-card-title layer-z-3">Paket Menu Utama — Kloter Pagi</h2>
+              <p class="hero-card-menu layer-z-1">
+                Nasi Putih, Ayam Suwir Kecap, Tumis Wortel &amp; Buncis, Tempe Bacem, Pisang Ambon
+              </p>
+
+              <!-- Fitur Tambahan: Simulasi Hitung Gizi per Jumlah Porsi -->
+              <div class="portion-calculator layer-z-2">
+                <div class="portion-header">
+                  <label for="portion-count">Kalkulator Gizi Kloter:</label>
+                  <strong id="portion-display">1 Porsi</strong>
+                </div>
+                <input
+                  type="range"
+                  id="portion-count"
+                  min="1"
+                  max="100"
+                  value="1"
+                  class="portion-slider"
+                />
+              </div>
+
+              <div class="nutrition-mini-grid layer-z-2">
+                <div class="mini-stat">
+                  <span class="mini-label">Energi</span>
+                  <strong class="mini-value" id="calc-energi">615 kkal</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Protein</span>
+                  <strong class="mini-value" id="calc-protein">24 g</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Karbohidrat</span>
+                  <strong class="mini-value" id="calc-karbo">78 g</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Lemak</span>
+                  <strong class="mini-value" id="calc-lemak">19 g</strong>
+                </div>
+              </div>
+
+              <div class="hero-card-footer layer-z-2">
+                <div>
+                  <span class="footer-meta-label">Distribusi Sesi Pagi SPPG</span>
+                  <strong class="footer-meta-value">48 / 52 Sekolah Terkirim</strong>
+                </div>
+                <a href="#distribusi" class="text-link">Lihat Detail &rarr;</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Statistik Ringkas -->
+      <section class="stats-section" aria-label="Statistik Ringkas Program">
+        <div class="container">
+          <div class="stats-grid">
+            <article class="stat-card card-3d">
+              <span class="stat-tag">Kapasitas</span>
+              <span class="stat-label">Total Porsi Tersalurkan</span>
+              <strong class="stat-number layer-z-2">1.428.500</strong>
+              <span class="stat-note">Akumulasi porsi layak konsumsi</span>
+            </article>
+
+            <article class="stat-card card-3d">
+              <span class="stat-tag">Jangkauan</span>
+              <span class="stat-label">Jumlah Sekolah Penerima</span>
+              <strong class="stat-number layer-z-2">312</strong>
+              <span class="stat-note">SD, SMP, dan satuan pendidikan mitra</span>
+            </article>
+
+            <article class="stat-card card-3d">
+              <span class="stat-tag">Unit SPPG</span>
+              <span class="stat-label">Dapur Mitra Aktif</span>
+              <strong class="stat-number layer-z-2">28</strong>
+              <span class="stat-note">Terstandarisasi sanitasi &amp; porsi</span>
+            </article>
+
+            <article class="stat-card card-3d">
+              <span class="stat-tag">Performa</span>
+              <span class="stat-label">Ketepatan Waktu Kirim</span>
+              <strong class="stat-number stat-highlight layer-z-2">98,4%</strong>
+              <span class="stat-note">Tiba sesuai jam istirahat siswa</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Katalog Menu Harian & Filter Interaktif -->
+      <section class="section" id="menu-gizi">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Katalog Menu &amp; Kandungan Gizi
+              </span>
+              <h2>Menu Harian Terstandar Gizi SPPG</h2>
+              <p>
+                Setiap paket dirancang untuk memenuhi kebutuhan energi dan protein harian
+                peserta didik dengan informasi bahan serta potensi alergen yang transparan.
+              </p>
+            </div>
+
+            <!-- Fitur Tambahan: Filter Menu Interaktif -->
+            <div class="filter-bar" role="group" aria-label="Filter Menu Harian">
+              <button type="button" class="filter-btn active" data-filter="all">Semua Hari</button>
+              <button type="button" class="filter-btn" data-filter="senin">Senin</button>
+              <button type="button" class="filter-btn" data-filter="selasa">Selasa</button>
+              <button type="button" class="filter-btn" data-filter="rabu">Rabu</button>
+            </div>
+          </div>
+
+          <div class="menu-grid" id="menu-grid">
+            <!-- Card Menu 1 -->
+            <article class="menu-card card-3d" data-day="senin">
+              <div class="menu-visual menu-visual-navy" aria-hidden="true">
+                <div class="visual-ring"></div>
+                <span class="menu-day-tag layer-z-2">Senin</span>
+                <span class="menu-icon-text layer-z-3">Paket Lauk Unggas &amp; Sayur</span>
+              </div>
+              <div class="menu-body">
+                <div class="badge-row">
+                  <span class="badge badge-blue-light">Menu Utama</span>
+                  <span class="badge badge-blue-outline">Alergen: Kedelai</span>
+                </div>
+                <h3>Nasi, Ayam Suwir Kecap, Tumis Sayur &amp; Tempe</h3>
+                <p class="menu-desc">
+                  Sumber protein hewani dan nabati seimbang dilengkapi sayuran hijau dan buah potong segar.
+                </p>
+
+                <dl class="nutrition-list layer-z-1">
+                  <div>
+                    <dt>Kalori</dt>
+                    <dd>615 kkal</dd>
+                  </div>
+                  <div>
+                    <dt>Protein</dt>
+                    <dd>24 g</dd>
+                  </div>
+                  <div>
+                    <dt>Karbohidrat</dt>
+                    <dd>78 g</dd>
+                  </div>
+                  <div>
+                    <dt>Lemak</dt>
+                    <dd>19 g</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- Card Menu 2 -->
+            <article class="menu-card card-3d" data-day="selasa">
+              <div class="menu-visual menu-visual-sky" aria-hidden="true">
+                <div class="visual-ring"></div>
+                <span class="menu-day-tag layer-z-2">Selasa</span>
+                <span class="menu-icon-text layer-z-3">Paket Ikan &amp; Kacang</span>
+              </div>
+              <div class="menu-body">
+                <div class="badge-row">
+                  <span class="badge badge-blue-light">Tinggi Omega-3</span>
+                  <span class="badge badge-blue-outline">Alergen: Ikan</span>
+                </div>
+                <h3>Nasi, Pepes Ikan Tongkol, Sup Labu &amp; Tahu</h3>
+                <p class="menu-desc">
+                  Olahan ikan tanpa duri dengan kuah kaldu sayuran hangat serta pelengkap tahu kukus.
+                </p>
+
+                <dl class="nutrition-list layer-z-1">
+                  <div>
+                    <dt>Kalori</dt>
+                    <dd>590 kkal</dd>
+                  </div>
+                  <div>
+                    <dt>Protein</dt>
+                    <dd>26 g</dd>
+                  </div>
+                  <div>
+                    <dt>Karbohidrat</dt>
+                    <dd>74 g</dd>
+                  </div>
+                  <div>
+                    <dt>Lemak</dt>
+                    <dd>18 g</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- Card Menu 3 -->
+            <article class="menu-card card-3d" data-day="rabu">
+              <div class="menu-visual menu-visual-royal" aria-hidden="true">
+                <div class="visual-ring"></div>
+                <span class="menu-day-tag layer-z-2">Rabu</span>
+                <span class="menu-icon-text layer-z-3">Paket Telur &amp; Sayuran</span>
+              </div>
+              <div class="menu-body">
+                <div class="badge-row">
+                  <span class="badge badge-blue-light">Seimbang Serat</span>
+                  <span class="badge badge-blue-outline">Alergen: Telur</span>
+                </div>
+                <h3>Nasi, Telur Balado Ringan, Capcay &amp; Jeruk</h3>
+                <p class="menu-desc">
+                  Tingkat pedas ramah anak, kaya vitamin C dari buah jeruk, serta serat dari sayuran campuran.
+                </p>
+
+                <dl class="nutrition-list layer-z-1">
+                  <div>
+                    <dt>Kalori</dt>
+                    <dd>605 kkal</dd>
+                  </div>
+                  <div>
+                    <dt>Protein</dt>
+                    <dd>21 g</dd>
+                  </div>
+                  <div>
+                    <dt>Karbohidrat</dt>
+                    <dd>80 g</dd>
+                  </div>
+                  <div>
+                    <dt>Lemak</dt>
+                    <dd>18 g</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Jadwal & Status Distribusi + Pencarian Sekolah -->
+      <section class="section section-tinted" id="distribusi">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Pemantauan Penyaluran
+              </span>
+              <h2>Jadwal &amp; Status Distribusi Sekolah</h2>
+              <p>
+                Pantau progres pengiriman porsi makanan dari unit dapur SPPG menuju sekolah penerima.
+              </p>
+            </div>
+
+            <!-- Fitur Tambahan: Pencarian Cepat Sekolah & Filter Status -->
+            <div class="search-filter-box">
+              <input
+                type="search"
+                id="search-school"
+                class="search-input"
+                placeholder="Cari nama sekolah atau wilayah..."
+                aria-label="Cari nama sekolah atau wilayah"
+              />
+              <select id="filter-status" class="status-select" aria-label="Filter status pengiriman">
+                <option value="all">Semua Status</option>
+                <option value="diterima">Diterima</option>
+                <option value="perjalanan">Dalam Perjalanan</option>
+                <option value="disiapkan">Disiapkan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="distribution-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nama Sekolah</th>
+                    <th scope="col">Wilayah</th>
+                    <th scope="col">Jadwal Kirim</th>
+                    <th scope="col">Jumlah Porsi</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="distribution-tbody">
+                  <tr data-status="diterima" data-search="sdn 01 sukajaya kec. sukajaya">
+                    <td data-label="Nama Sekolah"><strong>SDN 01 Sukajaya</strong></td>
+                    <td data-label="Wilayah">Kec. Sukajaya</td>
+                    <td data-label="Jadwal Kirim">07 Des 2026 &bull; 07.30 WIB</td>
+                    <td data-label="Jumlah Porsi">420 porsi</td>
+                    <td data-label="Status">
+                      <span class="status-badge status-received">Diterima</span>
+                    </td>
+                  </tr>
+                  <tr data-status="perjalanan" data-search="smpn 04 harapan bangsa kec. harapan">
+                    <td data-label="Nama Sekolah"><strong>SMPN 04 Harapan Bangsa</strong></td>
+                    <td data-label="Wilayah">Kec. Harapan</td>
+                    <td data-label="Jadwal Kirim">07 Des 2026 &bull; 08.15 WIB</td>
+                    <td data-label="Jumlah Porsi">680 porsi</td>
+                    <td data-label="Status">
+                      <span class="status-badge status-transit">Dalam Perjalanan</span>
+                    </td>
+                  </tr>
+                  <tr data-status="disiapkan" data-search="sdn 09 mekar sari kec. mekar sari">
+                    <td data-label="Nama Sekolah"><strong>SDN 09 Mekar Sari</strong></td>
+                    <td data-label="Wilayah">Kec. Mekar Sari</td>
+                    <td data-label="Jadwal Kirim">07 Des 2026 &bull; 09.00 WIB</td>
+                    <td data-label="Jumlah Porsi">350 porsi</td>
+                    <td data-label="Status">
+                      <span class="status-badge status-prepared">Disiapkan</span>
+                    </td>
+                  </tr>
+                  <tr data-status="diterima" data-search="smpn 02 taman asri kec. taman asri">
+                    <td data-label="Nama Sekolah"><strong>SMPN 02 Taman Asri</strong></td>
+                    <td data-label="Wilayah">Kec. Taman Asri</td>
+                    <td data-label="Jadwal Kirim">07 Des 2026 &bull; 07.45 WIB</td>
+                    <td data-label="Jumlah Porsi">540 porsi</td>
+                    <td data-label="Status">
+                      <span class="status-badge status-received">Diterima</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Form Pelaporan Kualitas Makanan + FAQ Ringkas -->
+      <section class="section" id="pelaporan">
+        <div class="container report-layout">
+          <div class="report-info">
+            <span class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Kontrol Mutu &amp; Aspirasi
+            </span>
+            <h2>Form Pelaporan Kualitas Makanan</h2>
+            <p>
+              Pihak sekolah, komite, maupun orang tua dapat melaporkan kondisi kemasan,
+              ketepatan suhu, porsi, atau catatan kesesuaian menu secara langsung ke SPPG.
+            </p>
+            <ul class="report-checklist">
+              <li>Sertakan foto jelas jika ditemukan kemasan rusak atau porsi tidak sesuai.</li>
+              <li>Catat waktu penerimaan makanan untuk evaluasi ketepatan jadwal.</li>
+              <li>Setiap laporan masuk ke rekap pengawasan harian unit SPPG.</li>
+            </ul>
+
+            <!-- Fitur Tambahan: Accordion Tanya Jawab (FAQ) -->
+            <div class="faq-box">
+              <h3>Pertanyaan Umum (FAQ)</h3>
+              <details class="faq-item">
+                <summary>Bagaimana cara melaporkan alergi makanan siswa?</summary>
+                <p>Pilih kondisi pada form atau hubungi Contact Person SPPG di nomor <strong>0895379482228</strong> dengan mencantumkan nama sekolah dan kelas.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Kapan status distribusi diperbarui?</summary>
+                <p>Status diperbarui secara bertahap sejak persiapan di dapur SPPG, keberangkatan armada, hingga konfirmasi penerimaan di sekolah.</p>
+              </details>
+            </div>
+          </div>
+
+          <form class="report-form" id="report-form" action="#" method="post">
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+
+            <div class="form-group">
+              <label for="nama-sekolah">Nama Sekolah</label>
+              <input
+                type="text"
+                id="nama-sekolah"
+                name="nama_sekolah"
+                placeholder="Contoh: SDN 01 Sukajaya"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tanggal-laporan">Tanggal</label>
+                <input
+                  type="date"
+                  id="tanggal-laporan"
+                  name="tanggal_laporan"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="kondisi-makanan">Kondisi Makanan</label>
+                <select id="kondisi-makanan" name="kondisi_makanan" required>
+                  <option value="">Pilih kondisi makanan</option>
+                  <option value="baik">Baik &amp; Layak Konsumsi</option>
+                  <option value="kurang-hangat">Kurang Hangat / Perlu Evaluasi</option>
+                  <option value="porsi-kurang">Porsi Tidak Sesuai</option>
+                  <option value="kemasan-rusak">Kemasan Bermasalah</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="unggah-foto">Unggah Foto</label>
+              <input
+                type="file"
+                id="unggah-foto"
+                name="foto_makanan"
+                accept="image/*"
+              />
+              <small class="form-help" id="file-info">Format JPG atau PNG, maksimal 5 MB.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="catatan-laporan">Catatan Tambahan</label>
+              <textarea
+                id="catatan-laporan"
+                name="catatan"
+                rows="4"
+                placeholder="Tuliskan detail temuan, jam tiba, atau masukan menu..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Kirim Laporan</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 7. Bagian Contact Person Resmi SPPG -->
+      <section class="section section-tinted contact-section" id="kontak">
+        <div class="container">
+          <div class="contact-card card-3d">
+            <div class="contact-content">
+              <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Contact Person Resmi SPPG
+              </span>
+              <h2>Butuh Bantuan Cepat atau Konfirmasi Pengiriman?</h2>
+              <p>
+                Hubungi kontak resmi layanan SPPG MBG untuk koordinasi sekolah, klarifikasi menu gizi,
+                maupun tindak lanjut laporan mutu makanan.
+              </p>
+              <div class="contact-actions">
+                <a href="https://wa.me/62895379482228" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Chat WhatsApp: 0895379482228
+                </a>
+                <button type="button" class="btn btn-secondary" id="btn-copy-cp">
+                  Salin Nomor: 0895379482228
+                </button>
+              </div>
+              <span class="copy-status" id="copy-status" aria-live="polite"></span>
+            </div>
+
+            <div class="contact-meta-grid">
+              <div class="contact-meta-item">
+                <span class="mini-label">Nomor Contact Person</span>
+                <strong class="mini-value">0895379482228</strong>
+              </div>
+              <div class="contact-meta-item">
+                <span class="mini-label">Jam Layanan Operasional</span>
+                <strong class="mini-value">Senin&ndash;Sabtu, 06.00&ndash;16.00 WIB</strong>
+              </div>
+              <div class="contact-meta-item">
+                <span class="mini-label">Posko Pelayanan</span>
+                <strong class="mini-value">Jl. Kesehatan Gizi No. 12</strong>
+              </div>
+              <div class="contact-meta-item">
+                <span class="mini-label">Email Resmi</span>
+                <strong class="mini-value">layanan@sppg-mbg.go.id</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Footer -->
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <div class="brand">
+              <div class="brand-logo-wrap footer-logo-wrap">
+                <img
+                  src="assets/logo-sppg.svg"
+                  alt="Logo SPPG Makanan Bergizi Gratis"
+                  class="brand-logo"
+                />
+              </div>
+              <span class="brand-copy">
+                <strong class="brand-title footer-title">SPPG &bull; Makanan Bergizi Gratis</strong>
+                <small class="footer-subtitle">Satuan Pelayanan Pemenuhan Gizi</small>
+              </span>
+            </div>
+            <p class="footer-transparency">
+              <strong>Catatan Transparansi Publik:</strong> Data menu gizi, rekap porsi,
+              dan status penyaluran dipublikasikan berkala sebagai bentuk akuntabilitas
+              pengelolaan program kepada masyarakat dan satuan pendidikan.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Tautan Penting</h3>
+            <ul>
+              <li><a href="#beranda">Beranda</a></li>
+              <li><a href="#menu-gizi">Katalog Menu Gizi</a></li>
+              <li><a href="#distribusi">Jadwal &amp; Status Distribusi</a></li>
+              <li><a href="#pelaporan">Pelaporan Kualitas</a></li>
+              <li><a href="#kontak">Contact Person</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Kontak Layanan</h3>
+            <ul>
+              <li>Contact Person: <a href="tel:0895379482228">0895379482228</a></li>
+              <li>Posko SPPG: Jl. Kesehatan Gizi No. 12</li>
+              <li>Email: layanan@sppg-mbg.go.id</li>
+              <li>Jam Operasional: Senin&ndash;Sabtu, 06.00&ndash;16.00 WIB</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="container footer-bottom-inner">
+            <span>&copy; 2026 Portal Informasi SPPG Makanan Bergizi Gratis. Seluruh hak cipta dilindungi.</span>
+            <span>Contact Person: 0895379482228</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Tombol Floating Contact Person Cepat -->
+  <a
+    href="https://wa.me/62895379482228"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-cp"
+    aria-label="Hubungi Contact Person SPPG 0895379482228"
+  >
+    <span class="floating-cp-badge">CP</span>
+    <span>0895379482228</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

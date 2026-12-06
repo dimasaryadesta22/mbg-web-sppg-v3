@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Logo SPPG Makanan Bergizi Gratis">
+  <defs>
+    <linearGradient id="sppgNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f294a" />
+      <stop offset="100%" stop-color="#1e40af" />
+    </linearGradient>
+    <linearGradient id="sppgSkyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#f0f9ff" />
+  <circle cx="64" cy="64" r="48" fill="none" stroke="url(#sppgNavyGrad)" stroke-width="6" />
+  <circle cx="64" cy="64" r="39" fill="none" stroke="url(#sppgSkyGrad)" stroke-width="2.5" stroke-dasharray="10 6" />
+  <!-- Motif mangkuk gizi -->
+  <path d="M34 66 H94 C92 84 79 94 64 94 C49 94 36 84 34 66 Z" fill="url(#sppgNavyGrad)" />
+  <!-- Motif daun nutrisi biru muda -->
+  <path d="M64 62 C52 48 56 30 74 28 C76 44 70 54 64 62 Z" fill="url(#sppgSkyGrad)" />
+  <path d="M64 62 C76 50 88 52 90 62 C78 64 70 63 64 62 Z" fill="#0ea5e9" />
+  <circle cx="48" cy="54" r="6" fill="#0284c7" />
+</svg>
